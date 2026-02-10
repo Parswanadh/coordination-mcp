@@ -3,7 +3,6 @@
  * Implements the handlers for all coordination bus tools
  */
 
-import type { McpTool } from '@modelcontextprotocol/sdk/types.js';
 import type { AgentRegistry } from '../agents/registry.js';
 import type { CapabilityMatcher } from '../agents/capabilities.js';
 import type { MessageRouter } from '../messaging/router.js';
@@ -11,6 +10,17 @@ import type { TaskManager } from '../tasks/manager.js';
 import type { ConsensusService } from '../consensus/voting.js';
 import type { StateService } from '../state/store.js';
 import { getToolAnnotations } from './index.js';
+
+// Define our own Tool type since McpTool doesn't exist in the SDK
+interface ToolDefinition {
+  name: string;
+  description: string;
+  inputSchema: Record<string, unknown>;
+  outputSchema?: Record<string, unknown>;
+  readOnlyHint?: boolean;
+  idempotentHint?: boolean;
+  destructiveHint?: boolean;
+}
 
 /**
  * Tool handler dependencies
@@ -27,7 +37,7 @@ export interface HandlerDependencies {
 /**
  * Create tool registration handlers for the MCP server
  */
-export function createToolHandlers(deps: HandlerDependencies): Record<string, McpTool> {
+export function createToolHandlers(deps: HandlerDependencies): Record<string, ToolDefinition> {
   const {
     agentRegistry,
     capabilityMatcher,

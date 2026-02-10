@@ -35,7 +35,7 @@ export const SendMessageInputSchema = z.object({
   priority: z.enum(['low', 'normal', 'high']).optional().default('normal').describe('Message priority'),
   conversationId: z.string().optional().describe('Conversation ID for threading'),
   replyTo: z.string().optional().describe('Message ID this is replying to'),
-  metadata: z.record(z.any()).optional().describe('Additional metadata'),
+  metadata: z.record(z.string(), z.any()).optional().describe('Additional metadata'),
 });
 
 export const ReceiveMessagesInputSchema = z.object({
@@ -76,7 +76,7 @@ export const CreateTaskInputSchema = z.object({
   requiredCapabilities: z.array(z.string()).describe('Capabilities required to complete the task'),
   assignTo: z.string().optional().describe('Specific agent to assign to'),
   priority: z.enum(['low', 'normal', 'high']).optional().default('normal').describe('Task priority'),
-  metadata: z.record(z.any()).optional().describe('Additional metadata'),
+  metadata: z.record(z.string(), z.any()).optional().describe('Additional metadata'),
 });
 
 export const ClaimTaskInputSchema = z.object({
@@ -112,7 +112,7 @@ export const ProposeVoteInputSchema = z.object({
   participants: z.array(z.string()).describe('Agent IDs that can vote'),
   createdBy: z.string().describe('Agent ID creating the proposal'),
   threshold: z.enum(['majority', 'unanimous', 'supermajority', 'plurality']).optional().default('majority').describe('Consensus threshold'),
-  metadata: z.record(z.any()).optional().describe('Additional metadata'),
+  metadata: z.record(z.string(), z.any()).optional().describe('Additional metadata'),
 });
 
 export const CastVoteInputSchema = z.object({

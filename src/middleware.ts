@@ -3,7 +3,6 @@
  * Wraps handlers with input validation
  */
 
-import type { McpTool } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
   validateAgentId,
   validateTaskId,

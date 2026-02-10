@@ -11,13 +11,11 @@ import type {
   ReceiveMessagesOptions,
   SendMessageResult,
   ReceiveMessagesResult,
+  MessagePriority,
 } from '../types.js';
 
 // Import enum as value
 import { MessagePriority as MessagePriorityEnum } from '../types.js';
-
-// Re-export as type for backward compatibility
-export type { MessagePriority } from '../types.js';
 
 /**
  * Message Routing Service
@@ -43,7 +41,7 @@ export class MessageRouter {
       from: options.from,
       to: options.to,
       message: options.message,
-      priority: options.priority || MessagePriorityEnum.NORMAL,
+      priority: (options.priority || MessagePriorityEnum.NORMAL) as MessagePriority,
       conversationId: options.conversationId,
       replyTo: options.replyTo,
       timestamp: now,
@@ -69,7 +67,7 @@ export class MessageRouter {
     message: unknown,
     recipientIds: string[],
     options?: {
-      priority?: 'low' | 'normal' | 'high';
+      priority?: MessagePriority;
       conversationId?: string;
       metadata?: Record<string, unknown>;
     }
@@ -202,7 +200,7 @@ export class MessageRouter {
     topic: string,
     message: unknown,
     options?: {
-      priority?: 'low' | 'normal' | 'high';
+      priority?: MessagePriority;
       metadata?: Record<string, unknown>;
     }
   ): Promise<SendMessageResult[]> {

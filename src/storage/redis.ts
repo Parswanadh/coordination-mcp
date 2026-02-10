@@ -278,10 +278,10 @@ export class RedisStorage implements ICoordinationStorage {
       .map(r => JSON.parse(r[1] as string))
       .filter((t: Task) => t.status === TaskStatusEnum.PENDING)
       .sort((a, b) => {
-        const priorityOrder: Record<MessagePriority, number> = {
-          [MessagePriorityEnum.HIGH]: 0,
-          [MessagePriorityEnum.NORMAL]: 1,
-          [MessagePriorityEnum.LOW]: 2,
+        const priorityOrder: Record<string, number> = {
+          low: 2,
+          normal: 1,
+          high: 0,
         };
         const priorityDiff = priorityOrder[a.priority] - priorityOrder[b.priority];
         if (priorityDiff !== 0) return priorityDiff;

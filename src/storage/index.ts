@@ -14,7 +14,7 @@ import type {
 } from '../types.js';
 
 // Re-export types for use by storage implementations
-export type { AgentInfo, Message, Task, VoteProposal, StateEntry, MessagePriority, TaskStatus } from '../types.js';
+export type { AgentInfo, Message, Task, VoteProposal, StateEntry, MessagePriority, TaskStatus };
 
 /**
  * Storage interface for all coordination operations
@@ -78,6 +78,3 @@ export interface ICoordinationStorage {
 
 export { InMemoryStorage } from './memory.js';
 export { RedisStorage } from './redis.js';
-
-// Re-export types from types.ts
-export type { AgentInfo, Message, Task, VoteProposal, StateEntry, MessagePriority, TaskStatus } from '../types.js';
