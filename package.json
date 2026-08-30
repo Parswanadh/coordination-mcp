@@ -1,5 +1,5 @@
 {
-  "name": "@anthropic-ai/coordination-mcp",
+  "name": "coordination-mcp-parswanadh",
   "version": "1.0.0",
   "description": "Multi-Agent Coordination Bus MCP - Communication backbone for agent-to-agent coordination, message routing, and team collaboration",
   "type": "module",
@@ -36,7 +36,7 @@
     "ai",
     "agent"
   ],
-  "author": "Anthropic",
+  "author": "Parswanadh",
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.4",
@@ -60,10 +60,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/anthropics/coordination-mcp.git"
+    "url": "https://github.com/Parswanadh/coordination-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/anthropics/coordination-mcp/issues"
+    "url": "https://github.com/Parswanadh/coordination-mcp/issues"
   },
-  "homepage": "https://github.com/anthropics/coordination-mcp#readme"
+  "homepage": "https://github.com/Parswanadh/coordination-mcp#readme"
 }

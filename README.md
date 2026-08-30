@@ -66,7 +66,7 @@ The communication backbone that enables true multi-agent systems. This MCP serve
 ## Installation
 
 ```bash
-npm install @anthropic-ai/coordination-mcp
+npm install coordination-mcp-parswanadh
 ```
 
 ## Configuration
@@ -296,9 +296,9 @@ Set a value in shared state.
 ### Two-Agent Communication
 
 ```typescript
-import { InMemoryStorage } from '@anthropic-ai/coordination-mcp/storage';
-import { AgentRegistry } from '@anthropic-ai/coordination-mcp/agents';
-import { MessageRouter } from '@anthropic-ai/coordination-mcp/messaging';
+import { InMemoryStorage } from 'coordination-mcp-parswanadh/storage';
+import { AgentRegistry } from 'coordination-mcp-parswanadh/agents';
+import { MessageRouter } from 'coordination-mcp-parswanadh/messaging';
 
 const storage = new InMemoryStorage();
 await storage.initialize();
